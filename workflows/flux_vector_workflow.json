@@ -1,0 +1,57 @@
+{
+  "1": {
+    "class_type": "UnetLoaderGGUF",
+    "inputs": { "unet_name": "__MODEL_NAME__" }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": { "clip_name": "qwen_3_8b_fp8mixed.safetensors", "type": "flux2", "device": "default" }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": { "vae_name": "flux2-vae.safetensors" }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": { "text": "__POSITIVE_PROMPT__", "clip": ["2", 0] }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": { "text": "shading, gradients, color fills, solid areas, thick outlines, varying line weights, rounded corners, soft edges, blur, noise, 3D rendering, shadows, complex background, watermark", "clip": ["2", 0] }
+  },
+  "6": {
+    "class_type": "FluxGuidance",
+    "inputs": { "guidance": 1.0, "conditioning": ["4", 0] }
+  },
+  "7": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": { "width": 1024, "height": 1024, "batch_size": 1 }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 12345, "steps": 4, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0,
+      "model": ["1", 0], "positive": ["6", 0], "negative": ["5", 0], "latent_image": ["7", 0]
+    }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["8", 0], "vae": ["3", 0] }
+  },
+  "10": {
+    "class_type": "ImageToSVGFile",
+    "inputs": {
+      "filename_prefix": "CorelVector",
+      "trace_engine": "__TRACE_ENGINE__",
+      "colormode": "__COLOR_MODE__",
+      "hierarchical": "stacked",
+      "color_precision": "__COLOR_PRECISION__",
+      "filter_speckle": "__FILTER_SPECKLE__",
+      "corner_threshold": "__CORNER_THRESHOLD__",
+      "error_threshold": "__ERROR_THRESHOLD__",
+      "length_threshold": 4.0,
+      "splice_threshold": 45,
+      "images": ["9", 0]
+    }
+  }
+}
