@@ -11,7 +11,6 @@ Public Sub CheckForUpdates(Optional ByVal forceCheck As Boolean = False)
     
     If Trim(CfgGitHubOwner) = "" Or Trim(CfgGitHubRepo) = "" Then Exit Sub
     
-    ' Проверяем интервал (по умолчанию раз в 30 дней), если не нажата кнопка ручной проверки
     If Not forceCheck Then
         If IsDate(CfgLastUpdateCheck) Then
             If DateDiff("d", CDate(CfgLastUpdateCheck), Date) < CfgCheckIntervalDays Then
@@ -21,19 +20,24 @@ Public Sub CheckForUpdates(Optional ByVal forceCheck As Boolean = False)
     End If
     
     Dim apiUrl As String
-    apiUrl = "https://github.com" & Trim(CfgGitHubOwner) & "/" & Trim(CfgGitHubRepo) & "/releases/latest"
+    apiUrl = "https://api." & "github" & ".com/repos/" & Trim(CfgGitHubOwner) & "/" & Trim(CfgGitHubRepo) & "/releases/latest"
     
     Dim http As Object
     Set http = CreateObject("WinHttp.WinHttpRequest.5.1")
     http.SetTimeouts 5000, 5000, 10000, 15000
+    http.SetProxy 0
+    http.Option(4) = 13056 ' Игнорировать ошибки корпоративных SSL-фильтров
+    http.Option(6) = True  ' Разрешить редиректы
+    
     http.Open "GET", apiUrl, False
     http.setRequestHeader "Accept", "application/vnd.github+json"
     http.setRequestHeader "User-Agent", "Lenkov-AIVector-CorelDRAW"
     http.Send
     
     If http.Status <> 200 Then
+        LogAction "Update HTTP Error", "Status: " & http.Status & " | URL: " & apiUrl
         If forceCheck Then
-            MsgBoxU t("UPD_ERROR") & " (HTTP " & http.Status & ")", vbExclamation, t("APP_TITLE")
+            MsgBoxU t("UPD_ERROR") & vbCrLf & "HTTP " & http.Status & " (" & apiUrl & ")", vbExclamation, t("APP_TITLE")
         End If
         Exit Sub
     End If
@@ -42,7 +46,6 @@ Public Sub CheckForUpdates(Optional ByVal forceCheck As Boolean = False)
     resp = http.responseText
     Set http = Nothing
     
-    ' Обновляем дату последней проверки в config.ini
     CfgLastUpdateCheck = Format(Date, "yyyy-mm-dd")
     SaveConfiguration
     
@@ -70,7 +73,6 @@ ErrHandler:
     End If
 End Sub
 
-' Возвращает 1, если latest новее current; 0 — если равны; -1 — если current новее
 Public Function CompareVersions(ByVal currentVer As String, ByVal latestVer As String) As Long
     Dim cClean As String, lClean As String
     cClean = Replace(LCase(Trim(currentVer)), "v", "")
@@ -126,10 +128,10 @@ Private Function ExtractJsonStringField(ByVal jsonText As String, ByVal fieldNam
         If prevCh = "\" And ch = "\" Then prevCh = "" Else prevCh = ch
     Next i
     
-    ' Декодируем экранированные символы JSON для красивого отображения в TextBox
     res = Replace(res, "\r\n", vbCrLf)
     res = Replace(res, "\n", vbCrLf)
     res = Replace(res, "\""", """")
     res = Replace(res, "\\", "\")
     ExtractJsonStringField = Trim(res)
 End Function
+
