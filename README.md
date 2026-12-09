@@ -1,6 +1,6 @@
 # Lenkov_AIVector вЂ” Local AI Vector & CAD Centerline Generator for CorelDRAW
 
-**[Русская документация (README_RU.md)](README_RU.md)** | **[&#33521;&#25991;&#25991;&#26723; (README_ZH.md)](README_ZH.md)**
+**[Р СѓСЃСЃРєР°СЏ РґРѕРєСѓРјРµРЅС‚Р°С†РёСЏ (README_RU.md)](README_RU.md)** | **[&#33521;&#25991;&#25991;&#26723; (README_ZH.md)](README_ZH.md)**
 
 **Lenkov_AIVector (v1.1.0)** is a free, open-source VBA macro plugin for **CorelDRAW (2020вЂ“2026)** that integrates local **Ollama** (prompt translation & optimization) and **ComfyUI** (**Flux.1 / Flux.2 + LoRA**) to generate production-ready vector graphics, print-ready CMYK illustrations, and single-line CAD/laser engraving paths directly inside your document.
 

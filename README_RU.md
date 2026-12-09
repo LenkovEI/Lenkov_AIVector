@@ -1,6 +1,6 @@
 # Lenkov_AIVector Ч Ћокальный »»-генератор вектора и осевых чертежей дл€ CorelDRAW
 
-**[English Documentation (README.md)](README.md)** | **[&#33521;&#25991;&#25991;&#26723; (README_ZH.md)](README_ZH.md)**
+**[English Documentation README.md)](README.md)** | **[&#33521;&#25991;&#25991;&#26723; (README_ZH.md)](README_ZH.md)**
 
 **Lenkov_AIVector (v1.1.0)** Ч бесплатный макрос-плагин с открытым исходным кодом дл€ **CorelDRAW (2020Ц2026)**, объедин€ющий локальный сервер **Ollama** (перевод и адаптаци€ промтов) и **ComfyUI** (**Flux.1 / Flux.2 + LoRA**) дл€ генерации векторных иллюстраций, логотипов и одиночных осевых линий дл€ лазерной резки, гравировки и „ѕ” пр€мо внутри документа CorelDRAW.
 
